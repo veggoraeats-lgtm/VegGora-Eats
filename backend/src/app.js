@@ -1,3 +1,4 @@
+
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
@@ -15,19 +16,34 @@ if (env.isProd) app.set('trust proxy', 1);
 app.disable('x-powered-by');
 
 app.use(helmet());
+
 app.use(cors({
   origin: (origin, cb) => {
-    if (!origin || env.clientUrls.includes('*') || env.clientUrls.includes(origin)) return cb(null, true);
-    return cb(new Error('Not allowed by CORS'));
+    if (
+      !origin ||
+      env.clientUrls.includes('*') ||
+      env.clientUrls.includes(origin)
+    ) {
+      return cb(null, true);
+    }
+
+    return cb(new Error(`Not allowed by CORS: ${origin}`));
   },
   credentials: true,
 }));
-app.use(compression());
-if (!env.isTest) app.use(morgan(env.isProd ? 'combined' : 'dev'));
 
-// Razorpay webhook needs the untouched raw body to verify its signature,
-// so it is registered BEFORE express.json().
-app.post('/api/v1/payments/webhook', express.raw({ type: '*/*', limit: '1mb' }), orderC.webhook);
+app.use(compression());
+
+if (!env.isTest) {
+  app.use(morgan(env.isProd ? 'combined' : 'dev'));
+}
+
+// Razorpay webhook
+app.post(
+  '/api/v1/payments/webhook',
+  express.raw({ type: '*/*', limit: '1mb' }),
+  orderC.webhook
+);
 
 app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: true, limit: '1mb' }));
