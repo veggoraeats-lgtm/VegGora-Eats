@@ -24,11 +24,20 @@ async function sendMail(to, subject, html, text = '') {
   try {
     if (env.resendEnabled) {
       // Resend HTTP API (free plan: 100 emails/day). No SDK needed.
-      const res = await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ from: env.MAIL_FROM, to: [to], subject, html, text: text || subject, ...(env.BCC_EMAIL ? { bcc: [env.BCC_EMAIL] } : {}) }),
-      });
+     const res = await fetch('https://api.resend.com/emails', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${env.RESEND_API_KEY}`,
+    'Content-Type': 'application/json',
+  },
+  body: JSON.stringify({
+    from: 'onboarding@resend.dev',
+    to: ['veggoraeats@gmail.com'],
+    subject,
+    html,
+    text: text || subject,
+  }),
+});
       if (!res.ok) throw new Error(`Resend ${res.status}: ${(await res.text()).slice(0, 200)}`);
       return true;
     }
