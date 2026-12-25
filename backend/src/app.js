@@ -17,12 +17,16 @@ app.disable('x-powered-by');
 
 app.use(helmet());
 
+
 app.use(cors({
   origin: (origin, cb) => {
+    console.log('Incoming Origin:', JSON.stringify(origin));
+    console.log('Allowed Origins:', JSON.stringify(env.clientUrls));
+
     if (
       !origin ||
       env.clientUrls.includes('*') ||
-      env.clientUrls.includes(origin)
+      env.clientUrls.includes(origin?.trim())
     ) {
       return cb(null, true);
     }
@@ -31,6 +35,7 @@ app.use(cors({
   },
   credentials: true,
 }));
+
 
 app.use(compression());
 
