@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+/* =====================================================================
+   VEGGORA DESIGN SYSTEM
+   One place for every colour, font and radius. Change a token here and
+   the storefront, vendor panel and admin panel all follow.
+   ===================================================================== */
+
+:root {
+  /* Surfaces */
+  --background: #f6f7f2;
+  --surface: #ffffff;
+  --surface-2: #eef2ea;
+  --surface-3: #e2e9dc;
+
+  /* Text */
+  --foreground: #13211a;
+  --text-secondary: #46584d;
+  --text-muted: #7a8b80;
+
+  /* Lines */
+  --border: #dde4d8;
+  --border-strong: #c3cebb;
+
+  /* Brand: forest green, lime highlight, berry for offers */
+  --primary: #1b5e3f;
+  --primary-dark: #124530;
+  --primary-light: #d9ebdd;
+  --accent: #c6e35a;
+  --accent-ink: #1a2a08;
+  --berry: #b3265e;
+  --berry-light: #f8dce8;
+  --gold: #b8893b;
+
+  /* Feedback */
+  --success: #1f8a5b;
+  --success-light: #dcf2e7;
+  --warning: #a8691a;
+  --warning-light: #fbefd5;
+  --error: #c0392b;
+  --error-light: #fbe3e0;
+  --info: #2563a8;
+  --info-light: #dfebf8;
+
+  /* Panels (vendor + admin) */
+  --sidebar: #0f2319;
+  --sidebar-2: #173225;
+  --sidebar-text: #c4d6c9;
+
+  /* Shape + depth */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 26px;
+  --shadow-card: 0 1px 2px rgb(19 33 26 / 0.05), 0 8px 24px -12px rgb(19 33 26 / 0.12);
+  --shadow-pop: 0 18px 50px -12px rgb(19 33 26 / 0.28);
+
+  --header-height: 76px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
+  --color-primary-light: var(--primary-light);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-berry: var(--berry);
+  --color-berry-light: var(--berry-light);
+  --color-gold: var(--gold);
+  --color-success: var(--success);
+  --color-success-light: var(--success-light);
+  --color-warning: var(--warning);
+  --color-warning-light: var(--warning-light);
+  --color-error: var(--error);
+  --color-error-light: var(--error-light);
+  --color-info: var(--info);
+  --color-info-light: var(--info-light);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-2: var(--sidebar-2);
+  --color-sidebar-text: var(--sidebar-text);
+
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --shadow-card: var(--shadow-card);
+  --shadow-pop: var(--shadow-pop);
+}
+
+@layer base {
+  * { border-color: var(--border); }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    letter-spacing: -0.015em;
+  }
+  button, [role="button"], a { -webkit-tap-highlight-color: transparent; }
+  :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 4px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  input, select, textarea { font: inherit; }
+  img { max-width: 100%; }
+}
+
+@layer utilities {
+  .container-x { width: 100%; max-width: 1360px; margin-inline: auto; padding-inline: 1rem; }
+  @media (min-width: 640px) { .container-x { padding-inline: 1.5rem; } }
+  @media (min-width: 1024px) { .container-x { padding-inline: 2.5rem; } }
+
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+
+  .skeleton {
+    background: linear-gradient(100deg, var(--surface-2) 30%, var(--surface) 50%, var(--surface-2) 70%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s linear infinite;
+    border-radius: var(--radius-md);
+  }
+  .glass { background: rgb(255 255 255 / 0.78); backdrop-filter: blur(14px) saturate(1.4); }
+  .leaf-pattern {
+    background-image: radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.09) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+}
+
+/* Rich text coming from product descriptions */
+.prose-veg { color: var(--text-secondary); line-height: 1.75; }
+.prose-veg p { margin-bottom: 0.9em; }
+.prose-veg ul { list-style: disc; padding-left: 1.25rem; margin-bottom: 0.9em; }
+.prose-veg strong { color: var(--foreground); }
+
+@keyframes shimmer { to { background-position: -200% 0; } }
+@keyframes pop-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes slide-in-right { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes slide-in-left { from { transform: translateX(-100%); } to { transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes hero-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+.anim-pop { animation: pop-in 0.18s ease-out; }
+.anim-drawer-right { animation: slide-in-right 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+.anim-drawer-left { animation: slide-in-left 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+.anim-fade { animation: fade-in 0.2s ease-out; }
+.anim-hero > * { animation: hero-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-hero > *:nth-child(2) { animation-delay: 0.08s; }
+.anim-hero > *:nth-child(3) { animation-delay: 0.16s; }
+.anim-hero > *:nth-child(4) { animation-delay: 0.24s; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
